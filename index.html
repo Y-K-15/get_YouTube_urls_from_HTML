@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube URL抽出ツール</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>YouTube URL抽出ツール</h1>
+        <p>HTMLファイルを選択（またはドラッグ＆ドロップ）するか、HTMLを貼り付けて「この内容から抽出」を押すと、中の動画URLを抽出します。</p>
+
+        <label class="drop-zone" id="drop-zone">
+            クリックしてHTMLファイルを選択<br>またはここにドラッグ＆ドロップ
+            <input type="file" id="file-input" accept=".html,.htm,.txt">
+        </label>
+
+        <div class="divider"><span>または</span></div>
+
+        <div class="paste-container">
+            <p class="paste-title">HTMLを貼り付け</p>
+            <textarea id="html-input" placeholder="ここにHTMLを貼り付け..."></textarea>
+            <div class="paste-controls">
+                <label class="option">
+                    <input type="checkbox" id="scope-main-only" checked>
+                    主要コンテンツだけを見る（main/role=main/ytd-app等。無い場合は全体）
+                </label>
+                <button id="extract-btn" disabled>この内容から抽出</button>
+                <button id="clear-btn" type="button">クリア</button>
+            </div>
+        </div>
+
+        <div class="controls">
+            <span class="info" id="status">入力がありません</span>
+            <button id="copy-btn" disabled>クリップボードにコピー</button>
+        </div>
+        <textarea id="output" readonly placeholder="ここに抽出結果が表示されます..."></textarea>
+
+        <div class="logic-container">
+            <p class="logic-title">現在の抽出ロジック (ytInitialData / DOM / 正規表現):</p>
+            <code id="logic-display"></code>
+            <p class="logic-explanation" id="logic-explanation"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
